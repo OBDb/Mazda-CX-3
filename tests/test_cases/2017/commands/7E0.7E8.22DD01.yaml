@@ -1,0 +1,9 @@
+# Synthetic DK5AW decoder examples only. Vehicle support is unverified.
+command_id: 7E0.7E8.22DD01
+test_cases:
+- expected_values:
+    CX3_PCM_DIST: 66051
+  response: 7E80662DD01010203
+- expected_values:
+    CX3_PCM_DIST: 8388609
+  response: 7E80662DD01800001

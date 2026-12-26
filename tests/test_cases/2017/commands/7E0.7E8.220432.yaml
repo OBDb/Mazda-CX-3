@@ -1,0 +1,9 @@
+# Synthetic DK5AW decoder examples only. Vehicle support is unverified.
+command_id: 7E0.7E8.220432
+test_cases:
+- expected_values:
+    CX3_DPF_REGEN_CNT: 258
+  response: 7E8056204320102
+- expected_values:
+    CX3_DPF_REGEN_CNT: 32769
+  response: 7E8056204328001

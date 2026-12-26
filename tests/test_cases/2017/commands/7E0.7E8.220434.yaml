@@ -1,0 +1,9 @@
+# Synthetic DK5AW decoder examples only. Vehicle support is unverified.
+command_id: 7E0.7E8.220434
+test_cases:
+- expected_values:
+    CX3_DPF_REG_DIST_RAW: 66051
+  response: 7E807620434AB010203
+- expected_values:
+    CX3_DPF_REG_DIST_RAW: 8388609
+  response: 7E80762043400800001

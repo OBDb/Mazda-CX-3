@@ -1,0 +1,9 @@
+# Synthetic DK5AW decoder examples only. Vehicle support is unverified.
+command_id: 7E0.7E8.22042C
+test_cases:
+- expected_values:
+    CX3_DPF_PM_ACC: 0.390625
+  response: 7E80562042C0100
+- expected_values:
+    CX3_DPF_PM_ACC: 3.125
+  response: 7E80562042C0800
