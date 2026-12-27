@@ -68,9 +68,9 @@
   "signals": [
     {"id": "CX3_BCM_STEER_ANG_ACT", "path": "Engine", "fmt": { "len": 16, "max": 5773, "min": -780, "div": 10, "add": -780, "unit": "degrees" }, "name": "Steering angle from the body module, actual value"}
   ]},
-{ "hdr": "761", "rax": "769", "dbg": true, "cmd": {"22": "1E7A"}, "freq": 2, "filter": { "years": [2017] },
+{ "hdr": "761", "rax": "769", "dbg": true, "cmd": {"22": "1E7A"}, "freq": 1,
   "signals": [
-    {"id": "CX3_AWD_COUP_DUTY", "path": "Drivetrain", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "AWD coupling solenoid duty", "description": "DK5AW AWD trial. This control value does not indicate the rear axle torque split."}
+    {"id": "CX3_COUPLING_SOLENOID", "path": "Drivetrain", "fmt": { "len": 8, "max": 100, "mul": 20, "div": 51, "unit": "percent" }, "name": "Coupling solenoid duty cycle"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0301"}, "freq": 0.25, "dbgfilter": { "years": [2016, 2020], "from": 2022 },
   "signals": [
@@ -101,21 +101,21 @@
     {"id": "CX3_GLOW_PLUG_CMD_STAT", "path": "Engine", "fmt": {           "len": 8, "max": 251, "min": -4, "add": -4, "unit": "scalar" }, "name": "Glow plug, commanded status"},
     {"id": "CX3_LOW_OIL_P_SWITCH",   "path": "Engine", "fmt": {"bix": 22, "len": 1, "max": 1,                         "unit": "offon"  }, "name": "Low oil pressure switch"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "042C"}, "freq": 15, "filter": { "years": [2017] },
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "042C"}, "freq": 30,
   "signals": [
-    {"id": "CX3_DPF_PM_ACC", "path": "Engine.DPF", "fmt": { "len": 16, "max": 99.9984741211, "mul": 100, "div": 65536, "unit": "gramsPerLiter" }, "name": "DPF particulate accumulation estimate", "description": "DK5AW 1.5 diesel trial. Compare with the accumulation monitor during regeneration."}
+    {"id": "CX3_DPF_PM_ACC", "path": "Engine.DPF", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 65535, "unit": "gramsPerLiter" }, "name": "Diesel particulate filter particulate matter accumulation"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "042D"}, "freq": 15, "filter": { "years": [2017] },
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "042D"}, "freq": 30,
   "signals": [
-    {"id": "CX3_DPF_PM_GEN", "path": "Engine.DPF", "fmt": { "len": 16, "max": 99.9984741211, "mul": 100, "div": 65536, "unit": "gramsPerLiter" }, "name": "DPF particulate generation estimate", "description": "DK5AW 1.5 diesel trial. Compare with the generation monitor across a regeneration cycle."}
+    {"id": "CX3_DPF_PM_GEN", "path": "Engine.DPF", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 65535, "unit": "gramsPerLiter" }, "name": "Diesel particulate filter particulate matter generation"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0432"}, "freq": 60, "filter": { "years": [2017] },
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0432"}, "freq": 3600,
   "signals": [
-    {"id": "CX3_DPF_REGEN_CNT", "path": "Engine.DPF", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "DPF regeneration count", "description": "DK5AW 1.5 diesel trial. Counter reset and rollover behavior are unknown."}
+    {"id": "CX3_DPF_REGEN_CNT", "path": "Engine.DPF", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Diesel particulate filter regeneration count"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0434"}, "freq": 30, "filter": { "years": [2017] },
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0434"}, "freq": 30,
   "signals": [
-    {"id": "CX3_DPF_REG_DIST_RAW", "path": "Engine.DPF", "fmt": {"bix": 8, "len": 24, "max": 16777215, "unit": "scalar" }, "name": "DPF regeneration distance counter, raw", "description": "DK5AW 1.5 diesel trial. Compare bytes B through D with distance traveled and check for a reset at regeneration. The distance scale is unresolved."}
+    {"id": "CX3_DPF_REGEN_DIST", "path": "Engine.DPF", "fmt": {"bix": 8, "len": 24, "max": 25600, "mul": 100, "div": 65535, "unit": "kilometers" }, "name": "Distance since last regeneration"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "053B"}, "freq": 1,
   "signals": [
@@ -209,9 +209,9 @@
     {"id": "CX3_MIS_AVG_7", "path": "Engine", "fmt": {"bix": 96,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Cylinder 7 misfire average"},
     {"id": "CX3_MIS_AVG_8", "path": "Engine", "fmt": {"bix": 112, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Cylinder 8 misfire average"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DD01"}, "freq": 60, "filter": { "years": [2017] },
+{ "hdr": "7E0", "rax": "7E8", "fcm1": true, "cmd": {"22": "DD01"}, "freq": 30, "dbgfilter": { "to": 2016, "years": [2018], "from": 2020 },
   "signals": [
-    {"id": "CX3_PCM_DIST", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Powertrain distance estimate", "description": "DK5AW trial. Compare the engine controller value with the instrument cluster after startup."}
+    {"id": "CX3_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F405"}, "freq": 5,
   "signals": [
