@@ -4,5 +4,8 @@ test_cases:
     CX3_TT_RR: null
   response: 72804622A0D00
 - expected_values:
+    CX3_TT_RR: 3
+  response: 72804622A0D35
+- expected_values:
     CX3_TT_RR: 46
   response: 72804622A0D60
