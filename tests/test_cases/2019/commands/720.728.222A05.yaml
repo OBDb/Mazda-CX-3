@@ -4,5 +4,8 @@ test_cases:
     CX3_TP_FL: null
   response: 72804622A0500
 - expected_values:
+    CX3_TP_FL: 2.11442
+  response: 72804622A059A
+- expected_values:
     CX3_TP_FL: 2.58124
   response: 72804622A05BC
